@@ -159,8 +159,6 @@ jobs:
               python manage.py migrate --noinput
             sudo docker compose -f docker-compose.production.yml exec -T backend \
               python manage.py collectstatic --noinput
-            sudo docker compose -f docker-compose.production.yml exec -T backend \
-              cp -r /app/collected_static/. /backend_static/static/
             sudo docker image prune -f
 
   post_deploy_tests:

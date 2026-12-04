@@ -23,12 +23,8 @@ services:
 
   frontend:
     image: ${DOCKERHUB_USERNAME}/kittygram_frontend:latest
-    restart: unless-stopped
     volumes:
       - static:/static
-    command: >
-      sh -c "cp -r /app/build/. /static/ &&
-             npx -y http-server -p 8000 /app/build"
 
   gateway:
     image: ${DOCKERHUB_USERNAME}/kittygram_gateway:latest
@@ -39,4 +35,7 @@ services:
       - static:/static
       - media:/media
     depends_on:
-      - backend
+      backend:
+        condition: service_started
+      frontend:
+        condition: service_completed_successfully
